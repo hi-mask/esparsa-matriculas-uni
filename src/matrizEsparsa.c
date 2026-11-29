@@ -553,3 +553,135 @@ void imprimirRelatorioMemoria(MatrizEsparsa *m) {
         printf("  Economia (densa / lista): %.1f vezes\n\n", (double)densa / (double)lista);
     }
 }
+
+int somarLinhas(MatrizEsparsa *m, int linha) {
+    int soma = 0;
+
+    if (m == NULL) {
+        printf("  [ERRO] Matriz invalida.\n");
+        return 0;
+    }
+
+    if (linha < 0 || linha >= m->linhas) {
+        printf("  [ERRO] Linha %d fora dos limites da matriz %dx%d.\n",
+               linha, m->linhas, m->colunas);
+        return 0;
+    }
+
+    for (int j = 0; j < m->colunas; j++) {
+        soma += buscar(m, linha, j);
+    }
+
+    return soma;
+}
+
+int somarColuna(MatrizEsparsa *m, int coluna) {
+    int soma = 0;
+
+    if (!posicao_valida(m, 0, coluna)) {
+        printf("  [ERRO] Coluna %d fora dos limites da matriz %dx%d.\n",
+               coluna, m->linhas, m->colunas);
+        return 0;
+    }
+
+    for (int i = 0; i < m->linhas; i++) {
+        soma += buscar(m, i, coluna);
+    }
+
+    return soma;
+}
+
+void cortarLinha(MatrizEsparsa *m, int linha) {
+    if (!posicao_valida(m, linha, 0)) {
+        return;
+    }
+
+    for (int j = 0; j < m->colunas; j++) {
+        remover(m, linha, j);
+    }
+}
+
+void cortarColuna(MatrizEsparsa *m, int coluna) {
+    if (!posicao_valida(m, 0, coluna)) {
+        return;
+    }
+
+    for (int i = 0; i < m->linhas; i++) {
+        remover(m, i, coluna);
+    }
+}
+
+void transpor(MatrizEsparsa *m) {
+    No *atual = m->inicio;
+
+    while (atual != NULL) {
+        int temp = atual->linha;
+        atual->linha = atual->coluna;
+        atual->coluna = temp;
+        atual = atual->prox;
+    }
+
+    // Swap the dimensions of the matrix
+    int tempDim = m->linhas;
+    m->linhas = m->colunas;
+    m->colunas = tempDim;
+}
+
+void somarMatriz(MatrizEsparsa *a, MatrizEsparsa *b, int linhaA, int linhaB, MatrizEsparsa *resultado) {
+    if (a->colunas != b->colunas || resultado->linhas < 1 ||
+        resultado->colunas != a->colunas) {
+        printf("  [ERRO] As linhas devem ter o mesmo numero de colunas e o resultado deve ter uma linha compativel.\n");
+        return;
+    }
+
+    if (linhaA < 0 || linhaA >= a->linhas ||
+        linhaB < 0 || linhaB >= b->linhas) {
+        printf("  [ERRO] Linha fora dos limites da matriz.\n");
+        return;
+    }
+
+    for (int coluna = 0; coluna < a->colunas; coluna++) {
+        int soma = buscar(a, linhaA, coluna) + buscar(b, linhaB, coluna);
+        if (soma != 0) {
+            inserir(resultado, 0, coluna, soma);
+        }
+    }
+}
+
+int contarLinhasCompletas(MatrizEsparsa *m) {
+    int linhasCompletas = 0;
+
+    for (int i = 0; i < m->linhas; i++) {
+        int completa = 1;
+        for (int j = 0; j < m->colunas; j++) {
+            if (buscar(m, i, j) == 0) {
+                completa = 0;
+                break;
+            }
+        }
+        if (completa) {
+            linhasCompletas++;
+        }
+    }
+
+    return linhasCompletas;
+}
+
+int contarColunasCompletas(MatrizEsparsa *m) {
+    int colunasCompletas = 0;
+
+    for (int j = 0; j < m->colunas; j++) {
+        int completa = 1;
+        for (int i = 0; i < m->linhas; i++) {
+            if (buscar(m, i, j) == 0) {
+                completa = 0;
+                break;
+            }
+        }
+        if (completa) {
+            colunasCompletas++;
+        }
+    }
+
+    return colunasCompletas;
+}

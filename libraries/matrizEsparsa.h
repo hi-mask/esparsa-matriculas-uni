@@ -235,4 +235,21 @@ void destruir(MatrizEsparsa *m);
         void.
   =========================================================*/
 void imprimirRelatorioMemoria(MatrizEsparsa *m);
+
+int somarLinhas(MatrizEsparsa *m, int linha);
+
+int somarColuna(MatrizEsparsa *m, int coluna);
+
+void cortarLinha(MatrizEsparsa *m, int linha);
+
+void cortarColuna(MatrizEsparsa *m, int coluna);
+
+void transpor(MatrizEsparsa *m);
+
+void somarMatrizes(MatrizEsparsa *m1, MatrizEsparsa *m2, MatrizEsparsa *resultado);
+
+int contarLinhasCompletas(MatrizEsparsa *m);
+
+int contarColunasCompletas(MatrizEsparsa *m);
+
 #endif

@@ -56,6 +56,29 @@ int main(void){
     printf("6) ");
     imprimirOcupacao(m);
 
+    /*7 contarLinhasCompletas*/
+    printf("7) Linhas completas: %d\n", contarLinhasCompletas(m));
+
+    /*8 contarColunasCompletas*/
+    printf("8) Colunas completas: %d\n", contarColunasCompletas(m));
+
+    /*9 transpor*/
+    printf("9) Transpondo a matriz:\n");
+    transpor(m);
+    imprimir_matriz(m);
+
+    /*10 somarLinhas*/
+    printf("10) Soma da linha 1: %d\n", somarLinhas(m, 1));
+
+    /*11 somarColuna*/
+    printf("11) Soma da coluna 5: %d\n", somarColuna(m, 5));
+
+    /*12 remover*/
+    printf("12) Removendo (1,7) e (4,5):\n");
+    remover(m, 1, 7);
+    remover(m, 4, 5);
+    printf("   Total de nos agora: %d\n", m->total);
+
     destruir(m);
     return 0;
 
