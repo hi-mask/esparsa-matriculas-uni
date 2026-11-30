@@ -246,7 +246,7 @@ void cortarColuna(MatrizEsparsa *m, int coluna);
 
 void transpor(MatrizEsparsa *m);
 
-void somarMatrizes(MatrizEsparsa *m1, MatrizEsparsa *m2, MatrizEsparsa *resultado);
+void somarMatriz(MatrizEsparsa *m1, MatrizEsparsa *m2, int linha, int coluna, MatrizEsparsa *resultado);
 
 int contarLinhasCompletas(MatrizEsparsa *m);
 

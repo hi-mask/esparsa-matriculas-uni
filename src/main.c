@@ -58,6 +58,7 @@ int main(void){
         printf("10 - Somar linha 1\n");
         printf("11 - Somar coluna 5\n");
         printf("12 - Remover posicoes (1,7) e (4,5)\n");
+        printf("13 - Somar linha 0 de m1 com linha 0 de m2 e armazenar em linha 0 de m1\n");
         printf("0 - Sair\n");
         printf("==========================================================\n");
         printf("Escolha uma opcao: ");
